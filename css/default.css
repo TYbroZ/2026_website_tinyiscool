@@ -1,35 +1,64 @@
 /* General Blueprint Style */
-@import url(https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700);
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700');
+
+@import url('https://fonts.googleapis.com/css2?family=Akt:wght@100..900&display=swap');
 
 
 *, *:after, *:before { -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; }
-body, html { font-size: 100%; padding: 0; margin: 0;
+body, html { font-size: 100%; padding: 0; margin: 0; overflow-x: clip;
 
 }
+
+/* 1. Default Arrow Everywhere on the Page (including over plain text) */
+*,
+*::before,
+*::after {
+  cursor: default;
+}
+
+/* 3. Grab Hand on Auto-Scrolling Gallery & All Cards Inside It */
+.gallery-track,
+.gallery-track:hover,
+.gallery-track * {
+  cursor: grab !important;
+}
+
+/* Closed Grabbing Hand While Actively Clicking & Dragging */
+.gallery-track:active,
+.gallery-track:active * {
+  cursor: grabbing !important;
+}
+
+
 
 /* Clearfix hack by Nicolas Gallagher: http://nicolasgallagher.com/micro-clearfix-hack/ */
 .clearfix:before, .clearfix:after { content: " "; display: table; }
 .clearfix:after { clear: both; }
 
-/*	colors: red-orange #FB3637;
-			black #202020;
-			off-white #DAD5CF;
-	fonts: 	text Outfit Medium, italic
-			text heading Bold
-			Headings Prompt Heavy, italic
-			Numbers Space Mono Heavy
-*/
 
 
-body {
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
-	-webkit-font-smoothing: antialiased;
-  	font-kerning: normal; /* Forces the browser to use the font's internal kerning data */
-  	text-rendering: optimizeLegibility; /* Tells the engine to prioritize geometric and optical precision over rendering speed */
-    
-	color:#202020;
-	background: #DAD5CF;
+
+    body {
+  font-family: 'Akt', -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+  
+  /* Crisp, Sharp Font Rendering Across Browsers */
+  -webkit-font-smoothing: antialiased;   /* Sharpens text on Chrome, Safari & Edge (macOS/iOS) */
+  -moz-osx-font-smoothing: grayscale;    /* Sharpens text on Firefox (macOS) */
+  text-rendering: optimizeLegibility;    /* Enables precise kerning & ligatures */
+  font-synthesis: none;                  /* Prevents blurry browser-faked bold/italic weights */
+
+  color: #202020;
+  background: #DAD5CF;
 }
+
+/* Prevents image ghost-dragging & accidental text/image selection */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+
 
 
 
@@ -57,13 +86,6 @@ a:hover {
 	margin: 0 auto;
 }
 
-/* Reset basic spacing */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 h1 {
 	
 	font-size: 2.4em;
@@ -72,7 +94,7 @@ h1 {
 }
 
 .card h1 {
-	font-family: 'prompt';
+	
 	font-size: 1.6em;
 	font-weight: 900;
 	text-align: left;
@@ -85,7 +107,7 @@ h1 {
 
 
 h2 {
-	font-weight: 600;
+	font-weight: 400;
 	text-align: center;
 	font-size: 2em;
 
@@ -105,49 +127,20 @@ h2 {
 
 
 h3 {
-	font-family: 'prompt';
+	
 	font-weight: 700;
 	font-size: 1em;
 	text-align: left;
 	padding:  0 1.5em;
-	letter-spacing: .05em;
 }
 
 h3 p {
-	font-family: 'outfit';
+	
 	font-weight: 500;
-	letter-spacing: 0;
 
 }
 
-.card-img h3 {
-	padding: 1em 0 0 1.5em;
-	border: none;
-	color: #DAD5CF;
-	text-transform: uppercase;
-	letter-spacing: .1em;
-}
 
-.subtitle {
-	    font-style: italic;
-    padding: 1em;
-    margin: 0 1em;
-    border: solid 4px #20202021;
-    border-radius: 1em;
-}
-
-.subtitle p {
-	border:none;
-	padding: 0;
-}
-
-.card-img p {
-	border: none;
-	color: #DAD5CF;
-	text-align: left;
-	padding: 0 1.5em;
-	font-weight: 300;
-}
 
 h4 {
 	font-family: 'space mono';
@@ -160,55 +153,11 @@ h4 {
 p {
 	padding: 0 0 .6em 0;
 	margin: 0 0 .8em 0;
-	border-bottom: solid 2px #202020;
 }
 
 .span-italic {
 	font-style: italic;
-	font-weight: 400;
-}
-
-/* Flexbox Nav Container */
-.navbar {
-  display: flex;                  /* Activates flexbox layout */
-  justify-content: center; /*space-between;  Pushes logo left, links right */
-  align-items: center;           /* Centers items vertically */
-  padding: 1rem 2rem;
-  backdrop-filter: blur(10px);
-  background: #ffffff00;
-  box-shadow: 0 8px 32px 0 rgba(57, 57, 57, 0.179);
-  
--webkit-backdrop-filter
-: blur( 10px );
-  border-radius: 32px;
-  width: 5em;
-  position: sticky;               /* Keeps navbar fixed at top on scroll */
-  top: 12px;
-  left: 12px;
-  z-index: 1000;
-}
-
-/* Logo styling */
-.logo-img {
-	width: 2em;
-	gap: 1em;
-}
-
-
-.nav-logo {
-  color: #202020;
-  font-size: .8rem;
-  font-family: Prompt;
-  font-weight: 900;
-  letter-spacing:.1em;
-  text-decoration: none;
-}
-
-/* Flexbox Nav Links Container */
-.nav-links {
-  display: flex;                  /* Lays list items horizontally */
-  gap: 1.5rem;                    /* Modern spacing between links */
-  list-style: none;               /* Removes default bullet points */
+	font-weight: 600;
 }
 
 /* Link item styling */
@@ -225,47 +174,144 @@ p {
 }
 
 
+
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+
+  /* Fixed Floating Positioning */
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  z-index: 1000;
+
+  border-radius: 100px;
+
+  /* Stretchy Elastic Spring Transition (0.65s with subtle overshoot) */
+  transition:
+    max-width 0.35s cubic-bezier(0.34, 1.35, 0.64, 1),
+    padding 0.35s cubic-bezier(0.34, 1.35, 0.64, 1),
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+
+     /* Clean Frosted Glass Blur (No grain) */
+  background-color: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* Safari & iOS support */
+  
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.34, 1.35, 0.64, 1);
+}
+
+.hamburger {
+  display: none;
+}
+
+
+
+
+/* Elastic pop-in for hamburger & dropdown */
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes dropStretch {
+  0%   { opacity: 0; transform: translateY(-10px) scaleY(0.85); transform-origin: top; }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); transform-origin: top; }
+}
+
+
+
+
+
+
+
+.nav-logo {
+  color: #202020;
+  font-size: .8rem;
+  font-family: Prompt;
+  font-weight: 900;
+  
+  text-decoration: none;
+}
+
+
+
+
+
 .hero {
 	display: flex;
 	flex-direction: column;
 	justify-content: center; /*space-between;  Pushes logo left, links right */
   align-items: center;           /* Centers items vertically */
   padding: 0 2rem;
+  margin: 4em 0 auto;
 }
 
 .hero-img {
-	padding: 0 1em;
-	width: 40em;
+	width: 20em;
+  max-width: 100%;
+  height: auto;
 	margin: auto;
 }
 
 .hero-heading {
-	font-family: outfit;
-	font-weight: 900;
+	font-weight: 600;
 	text-align: center;
 }
 
+/* Desktop: 3 Equal-Width Columns */
 .button-group {
-  display: flex;
-  flex-direction: column;    /* Stacks items vertically */
-  gap: 1em;                  /* Vertical gap between buttons */
-  width: 26em; 			/* Optional: forcing full width */
-	margin: 1em auto;
-	padding: 0 0 1.6em 0; 
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Forces all 3 buttons to the exact same width */
+  gap: 1rem;
+  width: 100%;
+  max-width: 820px; /* Keeps the 3 equal buttons balanced under your hero copy */
+  margin: 1.5rem auto;
+  position: relative;
+  z-index: 2;
 }
-
 
 .btn {
-	padding: 1.2em;
-	border-radius: 100em;
-	border: none;
-	background: #FB3637;
-	font-family: Prompt;
-	font-weight: 800;
-	font-size: 1em;
-	text-transform: uppercase;
-	letter-spacing: .1em;	
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;        /* Fills its equal grid column */
+  padding: 0.95rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 100px;
+  border: 3px solid #202020;
+  background-color: transparent;
+  color: #202020;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: #FB3637;
+  border-color: #FB3637;
+  color: #202020;
+}
+
 
 #btn-cal::before {
   content: url('../img/calendar.svg');
@@ -308,195 +354,555 @@ p {
 	transition: color 0.3s ease;
 }
 
-.container > header h1 {
-	font-size: 2.125em;
-	line-height: 1.3;
-	margin: 0 0 0.6em 0;
-	float: left;
-	font-weight: 400;
-}
-
-.container > header > span {
-	display: block;
-	position: relative;
-	z-index: 9999;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.5em;
-	padding: 0 0 0.6em 0.1em;
-}
-
-.container > header > span span:after {
-	width: 30px;
-	height: 30px;
-	left: -12px;
-	font-size: 50%;
-	top: -8px;
-	font-size: 75%;
-	position: relative;
-}
-
-.container > header > span span:hover:before {
-	content: attr(data-content);
-	text-transform: none;
-	text-indent: 0;
-	letter-spacing: 0;
-	font-weight: 300;
-	font-size: 110%;
-	padding: 0.8em 1em;
-	line-height: 1.2;
-	text-align: left;
-	left: auto;
-	margin-left: 4px;
-	position: absolute;
-	color: #fff;
-	background: #47a3da;
-}
-
-.container > header nav {
-	float: right;
-	text-align: center;
-}
-
-.container > header nav a {
-	display: inline-block;
-	position: relative;
-	text-align: left;
-	width: 2.5em;
-	height: 2.5em;
-	background: #fff;
-	border-radius: 50%;
-	margin: 0 0.1em;
-	border: 4px solid #47a3da;
-}
-
-.container > header nav a > span {
-	display: none;
-}
-
-.container > header nav a:hover:before {
-	content: attr(data-info);
-	color: #47a3da;
-	position: absolute;
-	width: 600%;
-	top: 120%;
-	text-align: right;
-	right: 0;
-	pointer-events: none;
-}
-
-.container > header nav a:hover {
-	background: #47a3da;
-}
-
-.bp-icon:after {
-	font-family: 'bpicons';
-	speak: none;
-	font-style: normal;
-	font-weight: normal;
-	font-variant: normal;
-	text-transform: none;
-	text-align: center;
-	color: #47a3da;
-	-webkit-font-smoothing: antialiased;
-}
-
-.container > header nav .bp-icon:after {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	line-height: 2;
-	text-indent: 0;
-}
-
-.container > header nav a:hover:after {
-	color: #fff;
-}
-
-.img-card {
-	    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: flex-start;
-}
-
-.footer {
-	font-size: .7em;
-    font-family: 'space mono';
-    color: #202020;
-    text-align: left;
-    margin: 2em 0 0 2.5em;
-}
-
-.footer p {
-	border-bottom: none;
-}
 
 
 
-.mega-footer {
+
+
+
+/* --- MODELS / FEATURE CARDS SECTION --- */
+.models-section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
   display: flex;
   flex-direction: column;
-  padding: 0 0 0 2em;
+  gap: 3.5rem; /* Spacing between each of the 3 two-column stacks */
 }
 
-.footer-columns {
+/* Desktop: 2-Column Layout */
+.feature-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr; /* Left: Title + Image | Right: Features + Box */
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Left Column: Left-Justified Title + Image Below */
+.card-left {
   display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-  flex-wrap: wrap; /* Wraps columns to rows on smaller screens */
- 
- 
+  flex-direction: column;
+  
 }
 
-.footer-col {
-  flex: 1; /* Makes all columns share equal width */
-  min-width: 200px; /* Prevents columns from getting too squished */
+.card-title-size {
+  font-family: 'space mono';
+  text-align: left; /* Overrides global h2 text-align: center */
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  margin: 0;
+  line-height: 1em;
+  font-weight: 600;
+  color: #fb3637;
+  padding: .15em 0 0 0;
+}
+
+.card-title {
+  text-align: left; /* Overrides global h2 text-align: center */
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 800;
+  color: #202020;
+  font-style: italic;
+  
+  margin: 0;
+      padding: 0 0 .2em 0;
+}
+
+.card-image {
+  width: 100%;
+  height: auto;          /* Preserves the image's exact natural proportions—zero cropping */
+  object-fit: contain;   /* Guarantees the entire image stays visible inside its box */
+  border-radius: 20px;
+  display: block;
+  padding: 1em 0 0 0;
+}
+
+
+/* Right Column: 3 Features + Outlined Box */
+.card-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 0.25rem;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.feature-item {
+  padding-bottom: 1.1rem;
+  border-bottom: 2px solid rgba(32, 32, 32, 0.64);
+}
+
+.feature-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Feature Header Row: Title on Left, Italic Price on Right */
+.feature-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.feature-name {
+  padding: 0; /* Resets global h3 padding */
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #202020;
+  
+  line-height: 1.2;
+}
+
+.feature-price {
+  font-size: 1rem;
+  color: #FB3637; /* Brand red-orange */
+  white-space: nowrap;
+}
+
+.feature-desc {
+  border-bottom: none; /* Overrides global p border-bottom */
+  padding: 0;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: rgba(32, 32, 32, 0.64);
+}
+
+/* Outlined Box (Same Feature Styling Inside Border) */
+.feature-highlight-box {
+  
+  border-radius: 16px;
+  padding: 1.15rem 1.35rem;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* --- MOBILE (< 768px): Seamless Single-Card Stack --- */
+@media (max-width: 768px) {
+  
+
+  .feature-card {
+    grid-template-columns: 1fr; /* Stacks left and right columns vertically */
+    gap: 1.5rem;
+    border: 3px solid #202020;
+    border-radius: 24px;
+    padding: 1.35rem;
+  }
+
+}
+
+
+
+
+/* --- GALLERY SECTION: Horizontal Right-Bleed Scroll on Desktop, 2-Col Grid on Mobile --- */
+.gallery-section {
+  width: 100%;
+  margin: 4rem 0;
+  overflow: hidden; /* Prevents outer page horizontal scrollbar while track scrolls inside */
+}
+
+/* Desktop (> 600px): Starts at 25vw (1/4 in from left) & Glides Right-to-Left */
+.gallery-track {
+  display: flex;
+  flex-direction: row;
+  gap: 1.2rem;
+  overflow-x: auto;
+  
+  /* Starts the first card exactly 1/4 (25vw) in from the left screen edge */
+  padding: 0.5rem 12.5vw 1.5rem 12.5vw;
+  
+  /* Hides scrollbars cleanly */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track:active {
+  cursor: url("./img/grab-hand.png") 12 4, grabbing;
+}
+
+
+/* Rounded Card / Frame */
+.gallery-card {
+  flex: 0 0 400px; /* Fixed card width on desktop so cards overflow off the right screen edge */
+  scroll-snap-align: start;
+  margin: 0;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+}
+
+/* 3/4 Aspect Ratio Image Frame */
+.gallery-img-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.gallery-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-card:hover .gallery-img-wrap img {
+  transform: scale(1.03);
+}
+
+/* Subtitle Underneath Image Within Card */
+.gallery-caption {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #202020;
+  text-align: left;
+  padding: 0 0.35rem 0.25rem;
+}
+
+/* --- MOBILE (< 600px): 2-Column Grid Stack --- */
+@media (max-width: 600px) {
+  .gallery-section {
+    
+    margin: 3rem 0;
+  }
+
+  .gallery-track {
+    display: grid;
+    grid-template-columns: repeat(1fr); /* Stacks into a clean 2-column grid */
+    gap: 0.6rem;
+    padding: 0;
+    overflow-x: visible;
+  }
+
+  .gallery-card {
+    flex: none;
+    width: 100%;
+    border-radius: 18px;
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .gallery-img-wrap {
+    border-radius: 12px;
+  }
+
+  .gallery-caption {
+    font-size: 0.85rem;
+    padding: 0 0.25rem 0.15rem;
+  }
+}
+
+
+
+/* --- FOOTER --- */
+.mega-footer {
+  width: 100%;
+  margin-top: 5rem;
+  overflow: hidden; /* Cleanly clips giant "TINY" edges without triggering horizontal scroll */
+  position: relative;
+  z-index: 2;
+}
+
+/* 2 Columns on Both Desktop & Mobile */
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin: 0 auto;
+  padding: 1.4rem;
 }
 
 .footer-col ul {
   list-style: none;
+  margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
 .footer-col a {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 400;
   color: #202020;
   text-decoration: none;
+  transition: color 0.25s ease, transform 0.2s ease;
 }
 
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
+.footer-col a:hover {
+  color: #FB3637;
+}
+
+/* Copyright Row */
+
+
+.footer-bottom p {
+  font-family: 'space mono';
+  border-bottom: none; /* Overrides global p border-bottom from Part 1 */
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+/* Full-Width Giant "TINY" at Bottom */
+.footer-giant-word {
+  width: 100vw;
+  text-align: center;
+  font-family: 'space mono';
+  font-size: 50vw;          /* Spans full viewport width across 4 letters */
+  font-weight: 500;
+  line-height: 0.78;        /* Removes extra vertical whitespace above/below letters */
+  letter-spacing: -0.1em;
+  text-transform: uppercase;
+  color: #FB3637;           /* Swap to rgba(32, 32, 32, 0.12) or #FB3637 if you want a lighter/accent look */
+  user-select: none;
+  pointer-events: none;
+  margin: 0 0 -60px -60px;
+}
+
+
+
+
+
+
+/* --- DESKTOP (> 600px): Stretches Back to Full Menu on Hamburger Click --- */
+@media (min-width: 601px) {
+  .navbar {
+    left: 0;
+    right: 0;
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0;
+    justify-content: space-between;
+    transition:
+      max-width 0.65s cubic-bezier(0.34, 1.35, 0.64, 1),
+      padding 0.65s cubic-bezier(0.34, 1.35, 0.64, 1),
+      background-color 0.4s ease;
+  }
+
+  /* Original Full Menu Layout (Active at top of page OR when hamburger is clicked) */
+  .nav-links {
+    display: contents;
+    list-style: none;
+  }
+
+  .nav-links li {
+    flex: 1;
+    text-align: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    display: inline-block;
+    padding: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover {
+    color: #d9381e;
+  }
+
+  /* Visual Order: 2 Links -> Logo -> 2 Links */
+  .nav-links li:nth-child(1) { order: 1; }
+  .nav-links li:nth-child(2) { order: 2; }
+  .nav-logo                  { order: 3; margin: 0 1.5rem; transition: margin 0.55s cubic-bezier(0.34, 1.35, 0.64, 1); }
+  .nav-links li:nth-child(3) { order: 4; }
+  .nav-links li:nth-child(4) { order: 5; }
+
+  /* --- COLLAPSED STATE (Only when scrolled AND not clicked/expanded) --- */
+  .navbar.scrolled:not(.expanded) {
+   top: 1rem;               /* Floats slightly off top edge as a compact pill */
+    left: 1rem;              /* Floats slightly off left edge */
+    max-width: 140px;        /* Hugs just the logo + hamburger tightly */
+    padding: 0.65rem 1.35rem;
+    border-radius: 100px;    /* Pill shape when hugging */
+    justify-content: flex-start;
+    
+  }
+
+  .navbar.scrolled:not(.expanded) .nav-logo {
+    order: 1;
+    margin: 0;
+  }
+
+  .navbar.scrolled:not(.expanded) .hamburger {
+    all: unset;
+    order: 2;
+    display: inline-flex;
+    align-items: flex-start;
+    font-size: 0.95rem;
+    padding: .6em 1em;
+    color: #202020;
+    cursor: pointer;
+    z-index: 1001;
+    transition: color 0.25s ease, transform 0.2s ease;
+    animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .navbar.scrolled:not(.expanded) .hamburger span {
+    width: 100%;
+    height: 3px;
+    background-color: #333;
+    border-radius: 2px;
+    display: block;
+  }
+
+  .navbar.scrolled:not(.expanded) .nav-links {
+    display: none;
+  }
+
+   .navbar.scrolled:not(.expanded) .hamburger:hover,
+  .navbar.scrolled:not(.expanded) .hamburger:focus-visible {
+    color: #FB3637;          /* Brand red hover color (swap hex code if desired) */
+    transform: scale(1.05);  /* Subtle lift on hover */
+  }
+}
+
+
+/* --- MOBILE (< 600px): Compact Left Pill + Full-Width Blurred Drawer --- */
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 0.65rem 1.35rem;
+    left: 1rem;
+    right: auto;
+    width: fit-content; /* Hugs just the logo + hamburger on mobile */
+    max-width: calc(100% - 2rem);
+    margin: 0;
+  }
+
+  .nav-logo {
+    order: 1;
+    margin: 0;
+  }
+
+  .hamburger {
+  all: unset;
+  order: 2;
+  display: inline-flex;
+  position: relative;
   align-items: center;
-  flex-wrap: wrap;
+  font-size: 0.95rem;
+  color: #202020;
+  cursor: pointer;
+  z-index: 1001;
+    padding: .6em 1em;
+    transition: color 0.25s ease;
 }
 
-.footer-cool {
-	letter-spacing: -.05em;
-    container-type: inline-size;
-    font-size: 41cqw;
-    text-align: justify;
-}
+ .hamburger::after {
+    content: "";
+    position: absolute;
+    inset: -12px; /* Extends hover & click area 12px outward on all 4 sides */
+    background: transparent;
+  }
 
-.footer-cool h1 {
-	    font-size: 100%;
-    font-family: 'space mono';
-    font-weight: 100;
-    padding: 0;
-    line-height: .6;
-	color:#fb3637;
-	cursor: default;
-}
+ .hamburger:hover,
+  .hamburger:active {
+    color: #FB3637;
+  }
 
+  .hamburger span {
+    width: 100%;
+    height: 3px;
+    background-color: #202020;
+    border-radius: 2px;
+    display: block;
+  }
 
+  
+  /* Horizontal 100vw Blurred Strip Positioned Directly Below the Pill */
+  .nav-links {
+    display: none;
+    flex-direction: row;           /* Arranges menu items horizontally side-by-side */
+    align-items: center;
+    justify-content: space-evenly; /* Distributes links evenly across the 100% width */
+    flex-wrap: nowrap;
+    
+    position: fixed;
+    top: 4.5rem;                   /* Sits cleanly right below your floating pill */
+    left: 0;
+    right: 0;
+    width: 100vw;                  /* 100% of window width */
+    margin: 0;
+    padding: 0.85rem 0.5rem;
+    list-style: none;
+    z-index: 999;
 
+    /* Matching Transparent Frosted Blur */
+    background-color: rgba(218, 213, 207, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
 
-@media screen and (max-width: 55em) {
+  /* Invisible hover bridge so moving your cursor down never triggers mouseleave */
+  .nav-links.active::before {
+    content: "";
+    position: absolute;
+    top: -1rem;
+    left: 0;
+    right: 0;
+    height: 1rem;
+    background: transparent;
+  }
 
-	.main {
-		padding: 0 2em;
+  /* Smooth stretchy horizontal drop when clicked */
+  .nav-links.active {
+    display: flex !important;
+    animation: dropStretch 0.35s cubic-bezier(0.34, 1.35, 0.64, 1) forwards;
+  }
+
+ .nav-links li {
+    flex: 1;
+    text-align: left;
+    margin: 0;
+  }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 1rem;
+    text-decoration: none;
+    color: #202020;
+    font-style: italic;
+     /* Flexible fluid font size that scales cleanly across 320px–600px phones */
+    font-size: clamp(0.85rem, 3.8vw, 1.1rem);
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:active {
+   
+    color: #FB3637;
+  }
+
+  .main {
+		padding: 0 1em;
 	}
 	.container > header h1,
 	.container > header nav {
@@ -527,4 +933,19 @@ p {
 	.hero h2 {
 		width: auto;
 	}
+
+   .button-group {
+    grid-template-columns: 1fr; /* Stacks into 1 full-width column */
+    max-width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 1rem 1.5rem;
+  }
+
+  .models-section{
+    padding: 0;
+    gap: 1rem;
+  }
 }
