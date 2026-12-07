@@ -948,4 +948,26 @@ p {
     padding: 0;
     gap: 1rem;
   }
+
+  .footer-giant-word {
+    margin: 0 0 -24px -24px;
+  }
+}
+
+
+
+/* Keep navbar compact around logo and hide menu controls completely */
+.navbar {
+  width: fit-content;
+  padding: 0.75rem 1.25rem;
+}
+
+.navbar .hamburger,
+.navbar .nav-links,
+.navbar .nav-links.open {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
 }

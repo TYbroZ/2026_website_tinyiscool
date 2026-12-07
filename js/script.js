@@ -15,13 +15,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // 2. Scrolling down collapses the navbar and resets any manual expansion
-    window.addEventListener('scroll', function() {
-      if (window.scrollY > 80) {
-        navbar.classList.add('scrolled');
-        navbar.classList.remove('expanded'); // Re-collapses when user resumes scrolling
-      } else {
-        navbar.classList.remove('scrolled', 'expanded');
-      }
+    //window.addEventListener('scroll', function() {
+     // if (window.scrollY > 80) {
+       // navbar.classList.add('scrolled');
+       // navbar.classList.remove('expanded'); // Re-collapses when user resumes scrolling
+     // } else {
+      //  navbar.classList.remove('scrolled', 'expanded');
+     // }
 
       if (navLinks.classList.contains('active')) {
         navLinks.classList.remove('active');
